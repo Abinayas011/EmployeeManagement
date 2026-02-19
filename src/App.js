@@ -1,23 +1,27 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+
+import ListEmployee from "./Components/ListEmployee";
+import CreateOrUpdateEmployee from "./Components/CreateOrUpdateEmployee";
+import ViewEmployee from "./Components/ViewEmployee";
+import HeaderComponent from "./Components/HeaderComponent";
 
 function App() {
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <Router>
+
+        <HeaderComponent />
+
+        <div className="container">
+          <Routes>
+            <Route path="/" element={<ListEmployee />} />
+            <Route path="/add-employee/:id" element={<CreateOrUpdateEmployee />} />
+            <Route path="/view-employee/:id" element={<ViewEmployee />} />
+          </Routes>
+        </div>
+
+      </Router>
     </div>
   );
 }
